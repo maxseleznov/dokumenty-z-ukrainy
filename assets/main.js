@@ -56,7 +56,9 @@
     vyt: { t: "від 1", u: "роб. дня", m: "За ордером адвоката, без довіреності й консульства." },
     nes: { t: "від 5", u: "роб. днів", m: "Паперовий, з печаткою МВС. Регламентний строк — до 30 днів, зазвичай швидше." },
     rnokpp: { t: "від 1", u: "роб. дня", m: "Потрібна нотаріальна довіреність — зразок надамо." },
-    apostyl: { t: "4–10", u: "роб. днів", m: "Мін'юст, МЗС або МОН — залежно від документа." }
+    apostyl: { t: "4–10", u: "роб. днів", m: "Мін'юст, МЗС або МОН — залежно від документа." },
+    afid: { tt: "індивідуально", pt: "після консультації", m: "Нотаріальна заява про сімейний стан. Апостиль і переклад за потреби." },
+    sud: { tt: "індивідуально", pt: "після консультації", m: "Заяву до суду подає адвокат за ордером. Судовий збір у таких справах не сплачується." }
   };
   var cDoc = $("#cDoc"), cC = $("#cCountry");
   function pick() { return cDoc ? cDoc.options[cDoc.selectedIndex] : null; }
@@ -64,7 +66,8 @@
   function setLinks() { var t = encodeURIComponent(msgText()); $("#cTg").href = TG + "?text=" + t; $("#cWa").href = WA + "?text=" + t; $("#cVb").href = VB + "&text=" + t; }
   function applyPick() {
     var o = pick(), d = D[o.getAttribute("data-k")] || D.svid;
-    $("#cTerm").innerHTML = d.t + " <span>" + d.u + "</span>";
+    $("#cTerm").innerHTML = d.tt ? "<span>" + d.tt + "</span>" : d.t + " <span>" + d.u + "</span>";
+    var cp = $("#cPrice"); if (cp) cp.innerHTML = d.pt ? "<span>" + d.pt + "</span>" : cp.getAttribute("data-from");
     $("#cMeta").textContent = d.m;
     var dt = $("#destT"); if (dt) dt.textContent = cC.value === "Інша країна" ? "Ваша країна" : cC.value;
     setLinks();
