@@ -53,6 +53,12 @@ DOC_OPTIONS = [
 ]
 COUNTRIES = ["Польща", "Німеччина", "Чехія", "Італія", "Іспанія", "Канада", "США", "Велика Британія", "Інша країна"]
 PRICE = {"svid": 80, "vyt": 80, "nes": 100, "rnokpp": 50, "apostyl": 50, "delivery": 60}
+# строк і примітка в картці-конфігураторі для груп, де вони відрізняються від типових; ті самі значення є в assets/main.js
+CFG_TERM = {
+    "nes": ("від 5 <span>роб. днів</span>", "Паперовий, з печаткою МВС. Регламентний строк — до 30 днів, зазвичай швидше."),
+    "rnokpp": ("від 1 <span>роб. дня</span>", "Потрібна нотаріальна довіреність — зразок надамо."),
+    "apostyl": ("4–10 <span>роб. днів</span>", "Мін'юст, МЗС або МОН — залежно від документа."),
+}
 # групи без фіксованої ціни й строку: (строк, ціна, примітка) у картці-конфігураторі; ті самі тексти є в assets/main.js
 CFG_TEXT = {"sud": ("індивідуально", "після консультації", "Заяву до суду подає адвокат за ордером. Судовий збір у таких справах не сплачується.")}
 PACK = {"p1": PRICE["svid"], "p2": PRICE["svid"] + PRICE["apostyl"], "p3": PRICE["svid"] + PRICE["apostyl"] + PRICE["delivery"]}
@@ -226,7 +232,8 @@ def cfg(selected="narodzhennya", country="Польща"):
     if k in CFG_TEXT:
         term, price, meta = f"<span>{CFG_TEXT[k][0]}</span>", f"<span>{CFG_TEXT[k][1]}</span>", CFG_TEXT[k][2]
     else:
-        term, price, meta = "від 1 <span>роб. дня</span>", f"від {PRICE[k]} <span>€</span>", "За ордером адвоката, без довіреності й консульства."
+        term, meta = CFG_TERM.get(k, ("від 1 <span>роб. дня</span>", "За ордером адвоката, без довіреності й консульства."))
+        price = f"від {PRICE[k]} <span>€</span>"
     return f"""<div class="cfg solid">
 <div class="cfghead"><span>Заявка</span><span class="live">відповімо за 15 хвилин</span></div>
 <p class="cfgt">Що і куди потрібно отримати</p>
