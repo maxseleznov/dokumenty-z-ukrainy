@@ -14,7 +14,7 @@ SITE = {
     "person": "Максим Селезньов",
     "cert": "000208",
     "city": "м. Вінниця, вул. А. Артинова, 46, офіс 110",
-    "offices": "Вінниця · Київ · Харків",
+    "coverage": "Отримуємо документи по всій Україні",
     "email": os.environ.get("SITE_EMAIL", "rozirvannya@gmail.com"),  # публічна адреса бюро; можна перевизначити змінною середовища
     "phone": "+380 93 768 84 16",
     "phone_raw": "+380937688416",
@@ -253,7 +253,7 @@ def lawyer_block():
     return f"""<section class="s" id="lawyer"><div class="wrap">
 <div class="law dark">
 <div class="ph"><img src="/assets/img/lawyer.webp" width="200" height="200" alt="Адвокат {SITE['person']}" loading="lazy" decoding="async"></div>
-<div style="flex:1;min-width:230px"><span class="eyebrow">Ваш адвокат</span><h2 style="margin-bottom:.3em">{SITE['person']}</h2><p>Адвокат з 2017 року, керівник {SITE['lawyer'].replace('Адвокатське бюро', 'Адвокатського бюро')}. Свідоцтво про право на заняття адвокатською діяльністю № {SITE['cert']}. Офіси у Вінниці, Києві та Харкові.</p><p>З 2022 року надсилаємо документи українцям за кордоном — уже в 35+ країн. Усе листування захищене адвокатською таємницею.</p><div class="chips"><a href="{SITE['unba']}" target="_blank" rel="noopener">Перевірити в ЄРАУ ↗</a><span>Адвокатська таємниця</span><span>Договір і ордер</span><span>{SITE['offices']}</span></div></div>
+<div style="flex:1;min-width:230px"><span class="eyebrow">Ваш адвокат</span><h2 style="margin-bottom:.3em">{SITE['person']}</h2><p>Адвокат з 2017 року, керівник {SITE['lawyer'].replace('Адвокатське бюро', 'Адвокатського бюро')}. Свідоцтво про право на заняття адвокатською діяльністю № {SITE['cert']}. Отримуємо документи по всій Україні.</p><p>З 2022 року надсилаємо документи українцям за кордоном — уже в 35+ країн. Усе листування захищене адвокатською таємницею.</p><div class="chips"><a href="{SITE['unba']}" target="_blank" rel="noopener">Перевірити в ЄРАУ ↗</a><span>Адвокатська таємниця</span><span>Договір і ордер</span><span>Уся Україна</span></div></div>
 </div>
 <div class="trust">
 <div class="glass"><b>Фотозвіт</b><span>Надсилаємо фото готового документа одразу після отримання і квитанцію про відправку з трек-номером.</span></div>
@@ -301,7 +301,7 @@ def footer(selected=None, country=None):
 <li><a href="https://alimenty-online.com.ua" rel="noopener">Аліменти онлайн</a></li></ul></div>
 <div><b>Контакти</b><ul>
 <li>{SITE['city']}</li>
-<li>Офіси: {SITE['offices']}</li>
+<li>{SITE['coverage']}</li>
 <li><a href="tel:{SITE['phone_raw']}">{SITE['phone']}</a></li>{email}
 <li><a href="{SITE['telegram']}" target="_blank" rel="noopener">Telegram</a> · <a href="{SITE['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{SITE['viber']}">Viber</a></li>
 <li><a href="{SITE['instagram']}" target="_blank" rel="noopener">Instagram</a> · <a href="{SITE['facebook']}" target="_blank" rel="noopener">Facebook</a> · <a href="{SITE['youtube']}" target="_blank" rel="noopener">YouTube</a></li></ul></div>
