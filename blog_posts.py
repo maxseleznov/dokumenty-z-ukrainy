@@ -73,6 +73,11 @@ dict(
 <li><a href="https://zakon.rada.gov.ua/laws/show/3425-12#Text" rel="nofollow noopener" target="_blank">Закон України «Про нотаріат», статті 38 і 79</a></li>
 <li><a href="https://zakon.rada.gov.ua/laws/show/z0282-12#Text" rel="nofollow noopener" target="_blank">Порядок вчинення нотаріальних дій нотаріусами України, глава 8 розділу II</a></li>
 <li><a href="https://zakon.rada.gov.ua/laws/show/61-2003-%D0%BF#Text" rel="nofollow noopener" target="_blank">Постанова КМУ від 18.01.2003 № 61 про органи, які проставляють апостиль</a></li>
+</ul>
+<p><em>Максим Селезньов, адвокат, керівник АБ «Селезньов і Партнери», засновник сервісу «Документи з України». Перевірено на актуальність: грудень 2026 року.</em></p>
+""",
+),
+dict(
     slug="vytyag-pro-nesudymist-cherez-diiu-z-za-kordonu",
     title="Витяг про несудимість через Дію з-за кордону: як отримати",
     h1="Витяг про несудимість через Дію, якщо ви за кордоном",
