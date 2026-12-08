@@ -12,6 +12,12 @@
     mnav.addEventListener("click", function (e) { if (e.target.tagName === "A") { mnav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
   }
 
+  /* ---------- нижня панель: «Отримати документ» розкриває кнопки зв'язку ---------- */
+  var sticky = $("details.sticky");
+  if (sticky) document.addEventListener("click", function (e) {
+    if (sticky.open && (!sticky.contains(e.target) || e.target.closest("a"))) sticky.open = false;
+  });
+
   /* ---------- аналітика: натискання кнопок зв'язку ---------- */
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-ch]");
